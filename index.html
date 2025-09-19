@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CUATRO PILARES POR PREDICCIONESXJOSERRA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background:#f7f7f7; }
+    h1 { color:#b22222; text-align:center; margin-bottom:10px; }
+    .grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+    .card { background:#fff; border:1px solid #ddd; border-radius:10px; padding:16px; min-width:320px; }
+    table { border-collapse:collapse; width:100%; }
+    th, td { border:1px solid #ccc; padding:6px 8px; text-align:center; font-size:14px; }
+    .bars { margin-top:16px; }
+    .bar { position:relative; height:22px; margin:8px 0; background:#eee; border-radius:5px; overflow:hidden; }
+    .fill { position:absolute; top:0; left:0; height:100%; }
+    .label { position:absolute; width:100%; text-align:center; line-height:22px; font-weight:bold; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,0.5); }
+    .madera { background:#2e8b57; }
+    .fuego  { background:#d32f2f; }
+    .tierra { background:#b8860b; }
+    .metal  { background:#757575; }
+    .agua   { background:#1976d2; }
+    button { padding:8px 14px; border:none; border-radius:6px; background:#b22222; color:#fff; cursor:pointer; }
+    button:hover { opacity:0.9; }
+
+    /* --- mejora de separación de los campos --- */
+    .row { 
+      margin: 12px 0; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px;
+    }
+    .row select, 
+    .row input { 
+      min-width: 80px;
+      padding: 4px 6px;
+    }
+  </style>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js"></script>
+  <script src="https://fengshui-argentina.com/js/jquery.selectbox-1.2.js"></script>
+  <script src="cuatropilares.js"></script>
+</head>
+<body>
+  <h1>CUATRO PILARES POR PREDICCIONESXJOSERRA<br>PSICOASTRÓLOGO JOSERRA ALONSO · WHATSAPP 7441953998</h1>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Ingresa tus datos</h3>
+      <form id="calculo4pilares" onsubmit="compute(this); return false;">
+        <div class="row">Año (desde 1900): <input name="nnin" size="5" value="1990" /></div>
+        <div class="row">Mes:
+          <select name="nyuet"><option value='1'>1</option><option value='2'>2</option><option value='3'>3</option><option value='4'>4</option><option value='5'>5</option><option value='6'>6</option><option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option></select>
+        </div>
+        <div class="row">Día:
+          <select name="nyat"><option value='1'>01</option><option value='2'>02</option><option value='3'>03</option><option value='4'>04</option><option value='5'>05</option><option value='6'>06</option><option value='7'>07</option><option value='8'>08</option><option value='9'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option></select>
+        </div>
+        <div class="row">Hora:
+          <select name="nsee"><option value='0'>00</option><option value='1'>01</option><option value='2'>02</option><option value='3'>03</option><option value='4'>04</option><option value='5'>05</option><option value='6'>06</option><option value='7'>07</option><option value='8'>08</option><option value='9'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option></select>
+        </div>
+        <div class="row">Minutos:
+          <select name="nfen"><option value='0'>00</option><option value='1'>01</option><option value='2'>02</option><option value='3'>03</option><option value='4'>04</option><option value='5'>05</option><option value='6'>06</option><option value='7'>07</option><option value='8'>08</option><option value='9'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option><option value='32'>32</option><option value='33'>33</option><option value='34'>34</option><option value='35'>35</option><option value='36'>36</option><option value='37'>37</option><option value='38'>38</option><option value='39'>39</option><option value='40'>40</option><option value='41'>41</option><option value='42'>42</option><option value='43'>43</option><option value='44'>44</option><option value='45'>45</option><option value='46'>46</option><option value='47'>47</option><option value='48'>48</option><option value='49'>49</option><option value='50'>50</option><option value='51'>51</option><option value='52'>52</option><option value='53'>53</option><option value='54'>54</option><option value='55'>55</option><option value='56'>56</option><option value='57'>57</option><option value='58'>58</option><option value='59'>59</option></select>
+        </div>
+        <div class="row">Sexo:
+          <select name="BBB"><option value="-1">Femenino</option><option value="1">Masculino</option></select>
+        </div>
+        <div class="row" style="justify-content: flex-end; margin-top:12px;">
+          <button type="submit">CALCULAR</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Tus Cuatro Pilares</h3>
+      <table>
+        <tr><th></th><th>Hora</th><th>Día</th><th>Mes</th><th>Año</th></tr>
+        <tr><td>Elemento</td><td id="hs"></td><td id="ds"></td><td id="ms"></td><td id="ys"></td></tr>
+        <tr><td>Animal Celestial</td><td id="hb"></td><td id="db"></td><td id="mb"></td><td id="yb"></td></tr>
+        <tr><td>Elemento Principal</td><td id="hs1"></td><td id="ds1"></td><td id="ms1"></td><td id="ys1"></td></tr>
+        <tr><td>Elementos Ocultos</td>
+          <td><span id="hs2"></span> <span id="hs3"></span></td>
+          <td><span id="ds2"></span> <span id="ds3"></span></td>
+          <td><span id="ms2"></span> <span id="ms3"></span></td>
+          <td><span id="ys2"></span> <span id="ys3"></span></td>
+        </tr>
+      </table>
+      <div id="observaciones" class="row">
+        <div id="comment1"></div>
+        <div id="comment2"></div>
+      </div>
+      <div class="row" style="text-align:center;">Ming Gua: <strong id="mng"></strong> — <span id="strgr"></span></div>
+
+      <h3>Porcentaje de Elementos</h3>
+      <div class="bars">
+        <div class="bar"><div id="maderaFill" class="fill madera" style="width:0%"></div><div id="maderaLbl" class="label">MADERA 0%</div></div>
+        <div class="bar"><div id="fuegoFill"  class="fill fuego"  style="width:0%"></div><div id="fuegoLbl"  class="label">FUEGO 0%</div></div>
+        <div class="bar"><div id="tierraFill" class="fill tierra" style="width:0%"></div><div id="tierraLbl" class="label">TIERRA 0%</div></div>
+        <div class="bar"><div id="metalFill"  class="fill metal"  style="width:0%"></div><div id="metalLbl"  class="label">METAL 0%</div></div>
+        <div class="bar"><div id="aguaFill"   class="fill agua"   style="width:0%"></div><div id="aguaLbl"   class="label">AGUA 0%</div></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// Esta función se llama DESPUÉS de compute() (la invocamos desde el JS)
+function afterCompute(){
+  var ids = ["hs","ds","ms","ys","hs1","ds1","ms1","ys1","hs2","hs3","ds2","ds3","ms2","ms3","ys2","ys3"];
+  var conteo = {Madera:0, Fuego:0, Tierra:0, Metal:0, Agua:0};
+  for (var i=0;i<ids.length;i++){
+    var el = document.getElementById(ids[i]);
+    if(!el) continue;
+    var v = (el.innerText || el.textContent || "").toString();
+    if (v.indexOf("Madera")>-1) conteo.Madera++;
+    if (v.indexOf("Fuego")>-1)  conteo.Fuego++;
+    if (v.indexOf("Tierra")>-1) conteo.Tierra++;
+    if (v.indexOf("Metal")>-1)  conteo.Metal++;
+    if (v.indexOf("Agua")>-1)   conteo.Agua++;
+  }
+  var total = conteo.Madera + conteo.Fuego + conteo.Tierra + conteo.Metal + conteo.Agua;
+  if (total<=0) total = 1;
+  function setBar(fillId, lblId, valor, nombre){
+    var pct = Math.round((valor/total)*100);
+    document.getElementById(fillId).style.width = pct + "%";
+    document.getElementById(lblId).textContent = nombre.toUpperCase() + " " + pct + "%";
+  }
+  setBar("maderaFill","maderaLbl",conteo.Madera,"Madera");
+  setBar("fuegoFill","fuegoLbl",conteo.Fuego,"Fuego");
+  setBar("tierraFill","tierraLbl",conteo.Tierra,"Tierra");
+  setBar("metalFill","metalLbl",conteo.Metal,"Metal");
+  setBar("aguaFill","aguaLbl",conteo.Agua,"Agua");
+}
+</script>
+
+</body>
+</html>
